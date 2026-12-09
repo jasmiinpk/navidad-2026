@@ -14,12 +14,12 @@
 <div id="message" role="status" aria-live="polite" class="note"></div><div id="items" class="loading">Cargando opciones…</div>
 <div class="footer"><p class="note">Inscríbete una sola vez por persona, pareja o familia. Usa solo un nombre de pila o apodo familiar; esta lista es pública.</p><p class="note">Las inscripciones se guardan para toda la familia. La lista se actualiza automáticamente.</p><button id="refresh">🔄 Actualizar lista</button><p>¡Feliz Navidad! ❤️</p></div></main>
 <script>
-// Replace both placeholders with YOUR new Christmas Supabase project details.
-const BASE='https://YOUR_PROJECT.supabase.co';
-const KEY='YOUR_PUBLISHABLE_KEY';
+// Public Supabase connection details (publishable key only).
+const BASE='https://dwpxvwcxakgkppnhathu.supabase.co';
+const KEY='sb_publishable_TWuF8xgsAUFsATYHunp02g_lJtBIjaw';
 const configured=!BASE.includes('YOUR_PROJECT')&&!KEY.includes('YOUR_PUBLISHABLE_KEY');
 const HEADERS={'apikey':KEY,'Content-Type':'application/json'};
-const demo=[{"id":1,"icon":"🍖","dish":"Plato principal — Carne","family_name":"Alo y Marcia"},{"id":2,"icon":"🍝","dish":"Plato principal — Lasaña","family_name":"Trinidad y familia"},{"id":3,"icon":"🍚","dish":"Arroz navideño + papas al horno o puré","family_name":null},{"id":4,"icon":"🥗","dish":"Ensaladas + piqueos","family_name":null},{"id":5,"icon":"🍰","dish":"Postres, panetón y chocolate caliente (Sol del Cusco)","family_name":"Jasmin y George"},{"id":6,"icon":"🥤","dish":"Gaseosas, jugos, agua y hielo","family_name":null},{"id":7,"icon":"🍽️","dish":"Platos, vasos, cubiertos, servilletas y manteles","family_name":null}];
+const demo=[{"id":1,"icon":"🍖","dish":"Plato principal — Carne guisada","family_name":"Marcia y Willy"},{"id":2,"icon":"🍝","dish":"Plato principal — Lasaña","family_name":"Trinidad y familia"},{"id":3,"icon":"🍚","dish":"Arroz navideño + papas al horno o puré","family_name":null},{"id":4,"icon":"🥗","dish":"Ensaladas + piqueos","family_name":null},{"id":5,"icon":"🍰","dish":"Postres, panetón y chocolate caliente (Sol del Cusco)","family_name":"Jasmin y George"},{"id":6,"icon":"🥤","dish":"Gaseosas, jugos, agua y hielo","family_name":null},{"id":7,"icon":"🍽️","dish":"Platos, vasos, cubiertos, servilletas y manteles","family_name":"Tío Oscar"}];
 let slots=[],busy=false,loading=false;
 const items=document.getElementById('items');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
